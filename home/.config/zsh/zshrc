@@ -66,6 +66,8 @@ export PATH=$PATH:$XDG_CONFIG_HOME/emacs/bin
 export PATH=$HOME/.local/bin:$PATH
 export PATH=$HOME/.local/bin/shims:$PATH
 
+export PGDATA=$XDG_DATA_HOME/mise/installs/postgres/16/data
+
 if [[ -n "$CLAUDECODE" ]]; then
   eval "$(mise activate zsh --shims)"
 else
