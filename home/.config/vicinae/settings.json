@@ -9,5 +9,46 @@
 // Learn more about configuration at https://docs.vicinae.com/config
 
 {
-   "$schema": "https://vicinae.com/schemas/config.json"
+   "$schema": "https://vicinae.com/schemas/config.json",
+   "pop_to_root_on_close": false,
+   "pop_to_root_timeout": 15,
+   "keybinding": "vim",
+   "global_shortcuts": {
+      "toggle": "control+SPACE"
+   },
+   "theme": {
+      "dark": {
+         "name": "tokyo-night-storm"
+      }
+   },
+   "launcher_window": {
+      "compact_mode": {
+         "enabled": true
+      },
+      "material": "liquid_glass"
+   },
+   "keybinds": {
+      "action.move-down": "control+shift+ARROWDOWN",
+      "action.move-up": "control+shift+ARROWUP"
+   },
+   "providers": {
+      "clipboard": {
+         "entrypoints": {
+            "history": {
+               "shortcut": "control+alt+C"
+            }
+         }
+      },
+      "core": {
+         "entrypoints": {
+            "search-emojis": {
+               "shortcut": "control+alt+E",
+               "preferences": {
+                  "defaultAction": "paste",
+                  "skinTone": "light"
+               }
+            }
+         }
+      }
+   }
 }
