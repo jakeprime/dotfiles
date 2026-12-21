@@ -21,6 +21,7 @@ export USER=jake
 export HOMEBREW_GITHUB_API_TOKEN=$(pass show github/homebrew 2>/dev/null)
 export MISE_GITHUB_TOKEN=$(pass show github/homebrew 2>/dev/null)
 
+alias e="emacsclient --tty --alternate-editor='' --quiet --suppress-output"
 alias f=fzf
 alias cat=bat
 alias ls="eza --all --long --group"
@@ -55,7 +56,7 @@ alias rc="bundle exec rails console"
 # rusty bucket
 alias rb="cd ~/work/personal/rusty-bucket"
 
-export EDITOR=nvim
+export EDITOR="emacsclient --tty --alternate-editor='' --quiet --suppress-output"
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
 bindkey "^[^[[D" backward-word
 bindkey "^[^[[C" forward-word
