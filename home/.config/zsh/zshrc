@@ -107,3 +107,32 @@ case "$(uname)" in
     ;;
 esac
 
+
+# helpers (these need to move to a different file)
+# logs the merges to main
+function git_log_first_parent_pretty() {
+  git log --first-parent --pretty=format:"%C(yellow)%h%Creset %Cgreen%s%Creset %C(blue)%cn%Creset %C(cyan)%ci%Creset" $@
+}
+
+# Show first-parent main history down to and including the commit deployed to an env.
+# Usage: git_log_until_deploy [env]   (default: staging)
+function git_log_until_deploy() {
+  local env="${1:-staging}"
+  local out deployed
+  out=$(cleo-cli rails deployed -e "$env") || {
+    echo "error: 'cleo-cli rails deployed -e $env' failed" >&2; return 1
+  }
+  print -r -- "$out" >&2
+  deployed=$(print -r -- "$out" | grep -oE '[0-9a-f]{7,40}:' | head -n 1 | tr -d ':')
+  if [[ -z "$deployed" ]]; then
+    echo "error: couldn't parse a deployed sha from cleo-cli output for '$env'" >&2; return 1
+  fi
+  echo "-> env=$env deployed=$deployed" >&2
+  if ! git merge-base --is-ancestor "$deployed" HEAD 2>/dev/null; then
+    echo "error: deployed sha $deployed isn't an ancestor of HEAD — pull main first" >&2; return 1
+  fi
+  if (( $(print -r -- "$out" | grep -oE '[0-9a-f]{7,40}:' | sort -u | grep -c .) > 1 )); then
+    echo "note: rollout in progress (multiple shas), using $deployed" >&2
+  fi
+  git_log_first_parent_pretty --color "${deployed}~..HEAD"
+}
