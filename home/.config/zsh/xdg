@@ -43,6 +43,7 @@ xdg_config "SPACEMACSDIR" spacemacs
 
 xdg_data "CLAUDE_CONFIG_DIR" claude
 xdg_data "CODEX_HOME" codex
+xdg_data "CX_HOME" coralogix coralogix/.cx
 xdg_data "GNUPGHOME" gnupg
 xdg_data "HISTFILE" zsh/history zsh
 xdg_data "HOMESICKDIR" homesick

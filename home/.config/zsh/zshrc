@@ -1,5 +1,7 @@
 source $HOME/.config/zsh/xdg
 
+fpath=("$XDG_CONFIG_HOME/functions" $fpath)
+
 # load oh-my-zsh first, so if we create any aliases of the same name ours take
 # priority
 plugins=(git extract sudo zsh-autosuggestions z)

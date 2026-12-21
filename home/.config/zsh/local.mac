@@ -31,3 +31,6 @@ ghostty_dir="${XDG_CONFIG_HOME}/ghostty"
 if ! [[ -f "$ghostty_dir/local.ghostty" ]]; then
   ln -sf "${ghostty_dir}/mac.ghostty" "${ghostty_dir}/local.ghostty"
 fi
+
+# Workmux autocompletions
+eval "$(workmux completions zsh)"
