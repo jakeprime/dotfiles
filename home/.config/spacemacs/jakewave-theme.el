@@ -24,12 +24,13 @@
 (defvar jake-purple "#9963ff")
 (defvar jake-purple-subtle "#574497")
 
-(let ((jake-fixed "MonaspiceNe NFM")
+(let ((jake-fixed "MonaspiceAr NFM")
       (jake-variable "SauceSans3 Nerd Font")
       (jake-variable-heading "Baumans Nerd Font")
       (jake-script "MonaspiceRn Nerd Font")
 
-      (jake-normal-weight 'light)
+      (jake-normal-weight 'thin)
+      (jake-bold-weight 'light)
       (jake-font-height (cond (jake/is-mac 130) (jake/is-linux 110) (t 120)))
 
       (jake-org-2 (jake-interpolate-color jake-yellow jake-cyan 0.0))
@@ -98,7 +99,7 @@
    `(avy-lead-face-0 ((t (:inherit (jake-yellow-glow avy-lead-face) :foreground unspecified :background ,jake-dark))))
    `(avy-lead-face-1 ((t (:inherit (jake-green-glow avy-lead-face) :foreground unspecified :background ,jake-dark))))
    `(avy-lead-face-2 ((t (:inherit (jake-purple-glow avy-lead-face) :foreground unspecified :background ,jake-dark))))
-   `(bold ((t (:weight normal))))
+   `(bold ((t (:weight ,jake-bold-weight))))
    `(button ((t (:inherit (link)))))
    `(calendar-today ((t (:inherit jake-green-glow :foreground unspecified))))
    `(calendar-weekday-header ((t (:inherit jake-pink-glow :foreground unspecified))))
