@@ -23,6 +23,7 @@
 (defvar jake-purple-dark "#371057")
 (defvar jake-purple "#9963ff")
 (defvar jake-purple-subtle "#574497")
+(defvar jake-orange "#ff9100")
 
 (let ((jake-fixed "MonaspiceAr NFM")
       (jake-variable "SauceSans3 Nerd Font")
@@ -60,6 +61,7 @@
   (defface jake-pink `((t (:foreground ,jake-pink))) "jakewave non glowing pink face.")
   (defface jake-purple `((t (:foreground ,jake-purple))) "jakewave non glowing purple face.")
   (defface jake-purple-subtle `((t (:foreground ,jake-purple-subtle))) "jakewave non glowing purple-subtle face.")
+  (defface jake-orange `((t (:foreground ,jake-orange))) "jakewave non glowing orange face.")
 
   (defface jake-cyan-glow `((t (:foreground ,jake-cyan))) "jakewave glowing cyan face.")
   (defface jake-cyan-highlight-glow `((t (:foreground ,jake-cyan-highlight))) "jakewave glowing cyan face.")
@@ -68,6 +70,7 @@
   (defface jake-pink-glow `((t (:foreground ,jake-pink))) "jakewave glowing pink face.")
   (defface jake-purple-glow `((t (:foreground ,jake-purple))) "jakewave glowing purple face.")
   (defface jake-purple-subtle-glow `((t (:foreground ,jake-purple-subtle))) "jakewave glowing purple-subtle face.")
+  (defface jake-orange-glow `((t (:foreground ,jake-orange))) "jakewave glowing orange face.")
 
   (custom-theme-set-faces
    'jakewave
@@ -185,7 +188,7 @@
    `(font-lock-type-face ((t (:inherit (jake-yellow-glow bold) :foreground unspecified))))
    `(font-lock-variable-name-face ((t (:inherit (jake-cyan-glow bold) :foreground unspecified))))
    `(font-lock-variable-use-face ((t (:inherit (font-lock-variable-name-face)))))
-   `(font-lock-warning-face ((t (:foreground "#dc752f" :background "#292b2e"))))
+   `(font-lock-warning-face ((t (:inherit jake-orange-glow :foreground unspecified :background unspecified))))
    `(fringe ((t (:background "#1d0432" :foreground "#520c8b"))))
    `(git-commit-keyword ((t (:inherit jake-no-glow))))
    `(gnus-header-content ((t (:foreground ,jake-purple))))
@@ -430,6 +433,7 @@
 (set-face-attribute 'jake-purple-glow nil :shadow `(10.0 ,jake-purple 0 . 0))
 (set-face-attribute 'jake-purple-subtle-glow nil :shadow `(5.0 ,jake-purple-subtle 0 . 0))
 (set-face-attribute 'jake-yellow-glow nil :shadow `(10.0 ,jake-yellow 0 . 0))
+(set-face-attribute 'jake-orange-glow nil :shadow `(10.0 ,jake-orange 0 . 0))
 (set-face-attribute 'line-number nil :shadow '(10.0 "#4A1E64" 0 . 0))
 (set-face-attribute 'line-number-current-line nil :shadow '(10.0 "#7912ce" 0 . 0))
 
