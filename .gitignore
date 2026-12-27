@@ -8,3 +8,5 @@ home/.config/ghostty/local.ghostty
 
 home/.config/hypr/custom/input/keyboard.lua
 home/.config/hypr/custom/monitors/monitors.lua
+
+home/.config/zsh/env.local

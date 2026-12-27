@@ -1,4 +1,5 @@
 source $HOME/.config/zsh/xdg
+source $HOME/.config/zsh/env.local
 
 fpath=("$XDG_CONFIG_HOME/functions" $fpath)
 
