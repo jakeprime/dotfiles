@@ -44,6 +44,7 @@ Don't put autosave files in the same folder, it messes with things that detect f
 #+begin_src emacs-lisp :tangle "helpers.el"
   (defconst jake/is-mac (eq system-type 'darwin))
   (defconst jake/is-linux (eq system-type 'gnu/linux))
+  (defconst jake/is-cleo (member (getenv "CLEO") '("1" "true")))
 #+end_src
 
 ** mise
@@ -503,7 +504,10 @@ To set up email:
 
 #+begin_src emacs-lisp :tangle "layer-config.el"
   (setq mu4e-installation-path (getenv "MU4E_DIR"))
-  (setq mu4e-get-mail-command "mbsync -c $XDG_CONFIG_HOME/isync/mbsyncrc -a")
+  (setq mu4e-get-mail-command
+    (if jake/is-cleo
+        "mbsync -c $XDG_CONFIG_HOME/isync/mbsyncrc -a"
+        "mbsync personal -c $XDG_CONFIG_HOME/isync/mbsyncrc"))
   (setq mu4e-update-interval (* 5 60))
   (setq mu4e-change-filenames-when-moving t)
 #+end_src
@@ -553,8 +557,7 @@ One for personal, one for Cleo
 
 #+begin_src emacs-lisp :tangle "user-config.el"
   (with-eval-after-load 'mu4e
-    (setq mu4e-contexts
-          (list
+    (let ((cleo-mu4e-context
            (make-mu4e-context
             :name "Cleo"
             :match-func
@@ -567,7 +570,8 @@ One for personal, one for Cleo
                     (mu4e-sent-folder . "/cleo/[Gmail]/Sent Mail")
                     (mu4e-trash-folder . "/cleo/[Gmail]/Bin")
                     (mu4e-alert-interesting-mail-query . "flag:unread AND maildir:/cleo/Inbox")
-                    (smtpmail-smtp-user . "jake@meetcleo.com")))
+                    (smtpmail-smtp-user . "jake@meetcleo.com"))))
+           (personal-mu4e-context
            (make-mu4e-context
             :name "Personal"
             :match-func
@@ -580,9 +584,13 @@ One for personal, one for Cleo
                     (mu4e-sent-folder . "/personal/[Google Mail]/Sent Mail")
                     (mu4e-trash-folder . "/personal/[Google Mail]/Bin")
                     (mu4e-alert-interesting-mail-query . "flag:unread AND maildir:/personal/Inbox")
-                    (smtpmail-smtp-user . "jake.prime@gmail.com")))
-           ))
+                    (smtpmail-smtp-user . "jake.prime@gmail.com")))))
+    (setq mu4e-contexts
+          (if jake/is-cleo
+              (list personal-mu4e-context cleo-mu4e-context)
+              (list personal-mu4e-context))))
 
+    (setq mu4e-context-policy 'pick-first)
     (setq mu4e-modeline-all-clear '("C:" . "󰄰 "))
     (setq mu4e-modeline-new-items '("N:" . "󰈸 "))
     (setq mu4e-modeline-read-items '("R:" . " "))

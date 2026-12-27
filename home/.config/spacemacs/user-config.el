@@ -237,8 +237,7 @@
   smtpmail-debug-info t)
 
 (with-eval-after-load 'mu4e
-  (setq mu4e-contexts
-        (list
+  (let ((cleo-mu4e-context
          (make-mu4e-context
           :name "Cleo"
           :match-func
@@ -251,7 +250,8 @@
                   (mu4e-sent-folder . "/cleo/[Gmail]/Sent Mail")
                   (mu4e-trash-folder . "/cleo/[Gmail]/Bin")
                   (mu4e-alert-interesting-mail-query . "flag:unread AND maildir:/cleo/Inbox")
-                  (smtpmail-smtp-user . "jake@meetcleo.com")))
+                  (smtpmail-smtp-user . "jake@meetcleo.com"))))
+         (personal-mu4e-context
          (make-mu4e-context
           :name "Personal"
           :match-func
@@ -264,9 +264,13 @@
                   (mu4e-sent-folder . "/personal/[Google Mail]/Sent Mail")
                   (mu4e-trash-folder . "/personal/[Google Mail]/Bin")
                   (mu4e-alert-interesting-mail-query . "flag:unread AND maildir:/personal/Inbox")
-                  (smtpmail-smtp-user . "jake.prime@gmail.com")))
-         ))
+                  (smtpmail-smtp-user . "jake.prime@gmail.com")))))
+  (setq mu4e-contexts
+        (if jake/is-cleo
+            (list personal-mu4e-context cleo-mu4e-context)
+            (list personal-mu4e-context))))
 
+  (setq mu4e-context-policy 'pick-first)
   (setq mu4e-modeline-all-clear '("C:" . "󰄰 "))
   (setq mu4e-modeline-new-items '("N:" . "󰈸 "))
   (setq mu4e-modeline-read-items '("R:" . " "))
