@@ -46,6 +46,9 @@
 ;; (spacemacs/set-leader-keys
 ;;   "oag" 'my-open-chat-gpt)
 
+(with-eval-after-load 'auth-source
+  (auth-source-pass-enable))
+
 (defun jake/github-codeowners-this-file ()
   "Message the result of running github-codeowners on this file"
   (interactive)
@@ -226,13 +229,11 @@
 
 (add-hook 'org-mode-hook 'my-org-mode-hook)
 
-(setq message-send-mail-function 'smtpmail-send-it
-  smtpmail-starttls-credentials '(("smtp.gmail.com" 587 nil nil))
-  smtpmail-auth-credentials (expand-file-name "~/.authinfo")
-  smtpmail-default-smtp-server "smtp.gmail.com"
-  smtpmail-smtp-user "jake@meetcleo.com"
+(setq
+  message-send-mail-function 'smtpmail-send-it
   smtpmail-smtp-server "smtp.gmail.com"
   smtpmail-smtp-service 587
+  smtpmail-stream-type 'starttls
   smtpmail-debug-info t)
 
 (with-eval-after-load 'mu4e

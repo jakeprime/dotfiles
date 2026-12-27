@@ -115,6 +115,15 @@ Set up the keybinding.
   ;;   "oag" 'my-open-chat-gpt)
 #+end_src
 
+** Auth
+
+Use =pass= rather than the default =.authinfo= store.
+
+#+begin_src emacs-lisp :tangle "user-config.el"
+  (with-eval-after-load 'auth-source
+    (auth-source-pass-enable))
+#+end_src
+
 ** Cleo
 
 *** Codeowners
@@ -531,13 +540,11 @@ Cleo requires OAuth2, which requires a few steps:
 This is used whenever we want to send emails, whether from mu4e or otherwise.
 
 #+begin_src emacs-lisp :tangle "user-config.el"
-  (setq message-send-mail-function 'smtpmail-send-it
-    smtpmail-starttls-credentials '(("smtp.gmail.com" 587 nil nil))
-    smtpmail-auth-credentials (expand-file-name "~/.authinfo")
-    smtpmail-default-smtp-server "smtp.gmail.com"
-    smtpmail-smtp-user "jake@meetcleo.com"
+  (setq
+    message-send-mail-function 'smtpmail-send-it
     smtpmail-smtp-server "smtp.gmail.com"
     smtpmail-smtp-service 587
+    smtpmail-stream-type 'starttls
     smtpmail-debug-info t)
 #+end_src
 
