@@ -9,10 +9,6 @@
     (progn (define-key evil-normal-state-map (kbd "C-v") #'spacemacs/evil-mc-paste-after)
            (define-key evil-insert-state-map (kbd "C-v") #'spacemacs/evil-mc-paste-after)))
 
-(add-hook 'after-init-hook #'global-mise-mode)
-(require 'mise)
-(global-mise-mode)
-
 (add-to-list 'custom-theme-load-path "~/.config/spacemacs/")
 
 (load-theme 'jakewave t)
@@ -104,6 +100,10 @@
 (setq pos-tip-tab-width 80)
 
 (setq treesit-font-lock-level 4)
+
+(add-hook 'after-init-hook #'global-mise-mode)
+(require 'mise)
+(global-mise-mode)
 
 (add-hook 'inf-ruby-mode-hook
           (lambda()
