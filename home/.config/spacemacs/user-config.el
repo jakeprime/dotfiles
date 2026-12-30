@@ -20,6 +20,26 @@
 ;; need proportional width for nerdfonts or they overlap
 (setq nerd-icons-font-family "MonaspiceNe Nerd Font Propo")
 
+(setq shr-use-colors nil)
+
+(defun my/shr-heading-prioritize-face (orig-fun dom &rest types)
+  "Ensure heading faces take precedence over `shr-text' in `shr-heading'."
+  (let ((start (point)))
+    (apply orig-fun dom types)
+    (let ((end (point)))
+      (save-excursion
+        (goto-char start)
+        (while (< (point) end)
+          (let* ((next (next-single-property-change (point) 'face nil end))
+                 (face (get-text-property (point) 'face)))
+            (when (and (listp face) (memq 'shr-text face))
+              (put-text-property
+               (point) next 'face
+               (append (remq 'shr-text face) '(shr-text))))
+            (goto-char next)))))))
+
+(advice-add 'shr-heading :around #'my/shr-heading-prioritize-face)
+
 ;; (use-package ai-code
 ;;   :config
 ;;   (ai-code-set-backend  'claude-code-ide)
