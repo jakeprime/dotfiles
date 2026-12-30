@@ -47,7 +47,7 @@
 (setq mu4e-get-mail-command
   (if jake/is-cleo
       "mbsync -c $XDG_CONFIG_HOME/isync/mbsyncrc -a"
-      "mbsync personal -c $XDG_CONFIG_HOME/isync/mbsyncrc"))
+      "mbsync -c $XDG_CONFIG_HOME/isync/mbsyncrc personal"))
 (setq mu4e-update-interval (* 5 60))
 (setq mu4e-change-filenames-when-moving t)
 

@@ -251,7 +251,7 @@
                   (mu4e-trash-folder . "/cleo/[Gmail]/Bin")
                   (mu4e-alert-interesting-mail-query . "flag:unread AND maildir:/cleo/Inbox")
                   (smtpmail-smtp-user . "jake@meetcleo.com"))))
-         (personal-mu4e-context
+        (personal-mu4e-context
          (make-mu4e-context
           :name "Personal"
           :match-func
@@ -265,9 +265,9 @@
                   (mu4e-trash-folder . "/personal/[Google Mail]/Bin")
                   (mu4e-alert-interesting-mail-query . "flag:unread AND maildir:/personal/Inbox")
                   (smtpmail-smtp-user . "jake.prime@gmail.com")))))
-  (setq mu4e-contexts
-        (if jake/is-cleo
-            (list personal-mu4e-context cleo-mu4e-context)
+    (setq mu4e-contexts
+          (if jake/is-cleo
+              (list personal-mu4e-context cleo-mu4e-context)
             (list personal-mu4e-context))))
 
   (setq mu4e-context-policy 'pick-first)
@@ -276,9 +276,12 @@
   (setq mu4e-modeline-read-items '("R:" . " "))
   (setq mu4e-modeline-unread-items '("U:" . " "))
 
-  (setq mu4e-maildir-shortcuts
-        '((:maildir "/cleo/Inbox" :key ?c :name "Cleo" :hide t)
-          (:maildir "/personal/Inbox" :key ?p :name "Personal" :hide t))))
+  (let ((personal-mailbox '(:maildir "/personal/Inbox" :key ?p :name "Personal" :hide t))
+        (cleo-mailbox '(:maildir "/cleo/Inbox" :key ?c :name "Cleo" :hide t)))
+    (setq mu4e-maildir-shortcuts
+          (if jake/is-cleo
+              (list cleo-mailbox personal-mailbox)
+              (list personal-mailbox)))))
 
 (with-eval-after-load 'mu4e
   (setf (alist-get 'refile mu4e-marks)
@@ -318,16 +321,22 @@
   (setq mu4e-headers-flagged-mark '("f" . "!"))
   (setq mu4e-headers-new-mark '("N" . "*"))
 
-  (setq mu4e-bookmarks
-        '((:name "Personal inbox" :query "maildir:/personal/Inbox" :key 112
-                 :type bookmarks :count 0 :unread 0 :delta-count 0 :delta-unread 0
-                 :maildir nil :effective-query "flag:unread AND maildir:/cleo/Inbox")
-          (:name "Cleo inbox" :query "maildir:/cleo/Inbox" :key 99
-                 :type bookmarks :count 0 :unread 0 :delta-count 0 :delta-unread 0
-                 :maildir nil :effective-query "flag:unread AND maildir:/personal/Inbox")
-          (:name "Unread messages" :query "flag:unread AND NOT flag:trashed" :key 117
-                 :type bookmarks :count 0 :unread 0 :delta-count 0 :delta-unread 0
-                 :maildir nil :effective-query "flag:unread AND NOT flag:trashed"))))
+  (let ((personal-inbox
+           '(:name "Personal inbox" :query "maildir:/personal/Inbox" :key 112
+                   :type bookmarks :count 0 :unread 0 :delta-count 0 :delta-unread 0
+                   :maildir nil :effective-query "flag:unread AND maildir:/cleo/Inbox"))
+        (cleo-inbox
+           '(:name "Cleo inbox" :query "maildir:/cleo/Inbox" :key 99
+                   :type bookmarks :count 0 :unread 0 :delta-count 0 :delta-unread 0
+                   :maildir nil :effective-query "flag:unread AND maildir:/personal/Inbox"))
+        (unread
+           '(:name "Unread messages" :query "flag:unread AND NOT flag:trashed" :key 117
+                   :type bookmarks :count 0 :unread 0 :delta-count 0 :delta-unread 0
+                   :maildir nil :effective-query "flag:unread AND NOT flag:trashed")))
+    (setq mu4e-bookmarks
+          (if jake/is-cleo
+              (list personal-inbox cleo-inbox unread)
+              (list personal-inbox unread)))))
 
 (setq evil-escape-key-sequence [106 107])
 
