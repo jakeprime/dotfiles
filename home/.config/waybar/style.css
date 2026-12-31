@@ -1,0 +1,30 @@
+* {
+    /* `otf-font-awesome` is required to be installed for icons */
+    /* font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif; */
+    font-family: Baumans Nerd Font, sans-serif;
+    font-size: 13px;
+}
+
+window#waybar {
+    background-color: #000;
+    color: #fc199a;
+    text-shadow: 0 0 5px;
+    transition-property: background-color;
+    transition-duration: .5s;
+    padding: 0 30px;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+#battery,
+#clock,
+#custom-power,
+#idle_inhibitor,
+#network,
+#temperature,
+#tray
+{
+    padding: 0 10px;
+}

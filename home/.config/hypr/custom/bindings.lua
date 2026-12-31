@@ -39,7 +39,7 @@ hl.bind("SUPER + space", hl.dsp.exec_cmd("vicinae toggle"), { description = "Vic
 hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/history"), { description = "Clipboard" })
 hl.bind("SUPER + CTRL + Q", hl.dsp.exec_cmd("loginctl lock-session"), { description = "Lock screen" })
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("omarchy-launch-browser --profile-directory=\"Profile 2\""), { description = "Browser - Cleo" })
-hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("omarchy-launch-browser --profile-directory=Default"), { description = "Browser" })
+hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("uwsm-app \"$(xdg-settings get default-web-browser)\""), { description = "Browser" })
 hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("omarchy-launch-or-focus emacs \"uwsm app -- emacs\""), { description = "Emacs" })
 hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | tesseract stdin stdout -l eng | wl-copy"), { description = "OCR" })
 
@@ -105,3 +105,19 @@ hl.bind("SUPER + ALT + CTRL + right", hl.dsp.window.move({ monitor = "r" }))
 
 hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/switch-keyboard-profile.sh \"laptop\""), { description = "Set keyboard to Laptop" })
 hl.bind("SUPER + ALT + M", hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/switch-keyboard-profile.sh \"split\""), { description = "Set keyboard to Split" })
+
+-- media
+-- Volume, brightness, keyboard backlight, and touchpad controls.
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("jake-audio 5%+"), { description = "Volume up", locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("jake-audio 5%-"), { description = "Volume down", locked = true, repeating = true })
+hl.bind("SHIFT + ALT + XF86AudioRaiseVolume", hl.dsp.exec_cmd("jake-audio 1%+"), { description = "Volume up fine", locked = true, repeating = true })
+hl.bind("SHIFT + ALT + XF86AudioLowerVolume", hl.dsp.exec_cmd("jake-audio 1%-"), { description = "Volume down fine", locked = true, repeating = true })
+-- hl.bind("XF86AudioMute", "Mute", { audio = "mute-toggle" }, { locked = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("jake-brightness up"), { description = "Brightness up", locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("jake-brightness down"), { description = "Brightness down", locked = true, repeating = true })
+
+-- Media controls.
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { description = "Next track", locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { description = "Pause", locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { description = "Play", locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { description = "Previous track", locked = true })

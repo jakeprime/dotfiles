@@ -1,0 +1,18 @@
+#!/bin/bash
+
+current=$(cat /sys/class/backlight/apple-panel-bl/brightness)
+
+case "$1" in
+  "up")
+    target=$(( $current + 50 )) ;;
+  "down")
+    target=$(( $current - 50 )) ;;
+esac
+
+min=0
+max=$(cat /sys/class/backlight/apple-panel-bl/max_brightness)
+
+target=$(( $target < $min ? $min : $target ))
+target=$(( $target > $max ? $max : $target ))
+
+echo "$target" > /sys/class/backlight/apple-panel-bl/brightness
