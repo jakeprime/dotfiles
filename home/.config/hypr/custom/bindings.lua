@@ -24,16 +24,17 @@
 -- TODO: manual review — 'unbind = SUPER SHIFT, S'. In Lua, capture the result of hl.bind(...) and call :remove(). See hl.meta.lua.
 -- TODO: manual review — 'unbind = SUPER SHIFT, V'. In Lua, capture the result of hl.bind(...) and call :remove(). See hl.meta.lua.
 
-require("default.hypr.bindings.media")
-o.bind("SUPER + ALT + SPACE", "Apps menu", "omarchy-menu toggle")
-o.bind("SUPER + comma", "Dismiss last notification", "omarchy-shell notifications dismissOne")
+-- require("default.hypr.bindings.media")
+-- o.bind("SUPER + ALT + SPACE", "Apps menu", "omarchy-menu toggle")
+-- o.bind("SUPER + comma", "Dismiss last notification", "omarchy-shell notifications dismissOne")
 -- o.bind("SUPER + RETURN", "Terminal", { omarchy = "terminal" })
 
 -- custom binds
+hl.bind("SUPER + R", hl.dsp.exec_cmd("hyprland-run"))
 hl.bind("ALT + space", hl.dsp.exec_cmd("wlr-which-key"), { description = "Whichkey" })
 hl.bind("SUPER + P", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"), { description = "Capture region to clipboard" })
 hl.bind("SUPER + Q", hl.dsp.window.close(), { description = "Close active window" })
-hl.bind("SUPER + return", hl.dsp.exec_cmd("uwsm-app -- xdg-terminal-exec --dir=\"$(omarchy-cmd-terminal-cwd)\""), { description = "Terminal" })
+hl.bind("SUPER + return", hl.dsp.exec_cmd("xdg-terminal-exec"), { description = "Terminal" })
 hl.bind("SUPER + space", hl.dsp.exec_cmd("vicinae toggle"), { description = "Vicinae" })
 hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/history"), { description = "Clipboard" })
 hl.bind("SUPER + CTRL + Q", hl.dsp.exec_cmd("loginctl lock-session"), { description = "Lock screen" })
