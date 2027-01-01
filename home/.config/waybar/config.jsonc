@@ -12,7 +12,9 @@
   "modules-right": [
     "tray",
     "idle_inhibitor",
+    "bluetooth",
     "network",
+    "pulseaudio",
     "temperature",
     "battery",
     "clock"
@@ -38,7 +40,8 @@
     // "format-critical": "{temperatureC}°C {icon}",
     "format": "{icon}",
     "format-icons": ["󰉬", "", "󰉪"],
-    "tooltip-format": "{temperatureC}°C"
+    "tooltip-format": "{temperatureC}°C",
+    "on-click": "uwsm-app -- xdg-terminal-exec btop"
   },
   "battery": {
     "states": {
@@ -60,8 +63,30 @@
     "format-linked": "",
     "format-disconnected": "󰤮",
   },
-  "custom/power": {
-    "format" : "⏻",
+"pulseaudio": {
+  "format": "{icon}",
+  "format-bluetooth": "{icon}",
+  "format-muted": "",
+  "format-icons": {
+    "default": [
+      "",
+      "",
+      ""
+    ]
+  },
+  "tooltip-format": "{volume}%",
+  "on-click": "uwsm-app -- xdg-terminal-exec wiremix"
+},
+"bluetooth": {
+  "format": "",
+  "format-disabled": "󰂲",
+  "format-connected": "󰂱",
+  "tooltip-format-connected": "{device_enumerate}",
+  "tooltip-format-enumerate-connected": "{device_alias}",
+  "on-click": "uwsm-app -- xdg-terminal-exec bluetui"
+},
+"custom/power": {
+  "format" : "⏻",
 		"tooltip": false,
 		"menu": "on-click",
 		"menu-file": "$HOME/.config/waybar/power_menu.xml",

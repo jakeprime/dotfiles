@@ -1,0 +1,9 @@
+#!/bin/bash
+
+for file in ~/.local/share/applications/*.desktop; do
+  name=$(cat $file | grep -E "^Name=" | awk -F '=' '{print $2}')
+  if [[ "$1" == "$name" ]]; then
+    cmd="$(cat $file | grep -E "^Exec=" | awk '{print substr($0, 6)}')"
+    uwsm-app -- $cmd
+  fi
+done

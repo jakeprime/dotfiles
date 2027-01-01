@@ -19,10 +19,12 @@ window#waybar.hidden {
 }
 
 #battery,
+#bluetooth,
 #clock,
 #custom-power,
 #idle_inhibitor,
 #network,
+#pulseaudio,
 #temperature,
 #tray
 {

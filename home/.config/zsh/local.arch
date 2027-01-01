@@ -12,12 +12,14 @@ if [[ -d /home/linuxbrew ]]; then
 fi
 
 keychain_dir=$XDG_STATE_HOME/keychain
-if [[ -z $(keychain list --dir $keychain_dir) ]]; then
-  keychain id_archibald --dir $keychain_dir
+if [[ -n "$DISPLAY" ]]; then
+  if [[ -z $(keychain list --dir $keychain_dir) ]]; then
+    keychain id_archibald --dir $keychain_dir
+  fi
+  . $keychain_dir/archibald-sh
 fi
-. $keychain_dir/archibald-sh
 
-alias H=Hyprland
+alias H=start-hyprland
 
 # cleo
 alias cl="cd ~/work/cleo/meetcleo"
@@ -29,4 +31,8 @@ alias pt="cd ~/work/primetranslatrix/primetranslatrix-3"
 ghostty_dir="${XDG_CONFIG_HOME}/ghostty"
 if ! [[ -f "$ghostty_dir/local.ghostty" ]]; then
   ln -sf "${ghostty_dir}/arch.ghostty" "${ghostty_dir}/local.ghostty"
+fi
+
+if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" = "1" ]; then
+  exec start-hyprland
 fi

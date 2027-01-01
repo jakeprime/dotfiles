@@ -18,9 +18,17 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#808080"
 
 export USER=jake
 
+function secret() {
+  if [[ -z "$DISPLAY" ]]; then
+    echo ""
+  else
+    echo $(pass show $1 2>/dev/null)
+  fi
+}
+
 # secrets
-export HOMEBREW_GITHUB_API_TOKEN=$(pass show github/homebrew 2>/dev/null)
-export MISE_GITHUB_TOKEN=$(pass show github/homebrew 2>/dev/null)
+export HOMEBREW_GITHUB_API_TOKEN=$(secret github/homebrew)
+export MISE_GITHUB_TOKEN=$(secret github/homebrew)
 
 alias e="emacsclient --tty --alternate-editor='' --quiet --suppress-output"
 alias f=fzf
@@ -39,7 +47,7 @@ export TERRAGRUNT_DOWNLOAD=${HOME}/.terragrunt-cache
 export TERRAGRUNT_PROVIDER_CACHE=1
 export TERRAGRUNT_PROVIDER_CACHE_DIR="$HOME/.terragrunt-provider-cache"
 export TF_PLUGIN_CACHE_DIR=${HOME}/.terraform.d/plugin-cache
-alias setup_dev_user="bundle exec rails runner \"AdminUser.create(email: 'jake@meetcleo.com', job_role: :engineer, password: '$(pass cleo/dev_password)')\""
+alias setup_dev_user="bundle exec rails runner \"AdminUser.create(email: 'jake@meetcleo.com', job_role: :engineer, password: '$(secret cleo/dev_password)')\""
 alias dracarys="bundle exec rails db:reset data:quick_sync_prod db:seed db:migrate stripe:setup_dev && setup_dev_user"
 
 # git

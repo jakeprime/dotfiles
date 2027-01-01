@@ -5,17 +5,26 @@ case "$1" in
     wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ ;;
   "down")
     wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%- ;;
+  "mute")
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
   *)
     wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ $1 ;;
 esac
 
 volume=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2}')
+if [[ -n "$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep MUTED)" ]]; then
+  muted=1
+else
+  muted=0
+fi
 
 sinks=$(pactl list sinks short | grep RUNNING | awk '{print $2}')
 
 for sink in $sinks; do
   node=$(wpctl list | grep $sink | awk '{print $1}')
+
   if [[ -n "$node" ]]; then
     wpctl set-volume $node $volume
+    wpctl set-mute $node $muted
   fi
 done
